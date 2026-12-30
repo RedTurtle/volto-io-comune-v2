@@ -1,6 +1,7 @@
 /**Customizations:
  * - Validazione per evitare errori in caso di contatti non validi o vuoti
  * - Added ContactsCardPerson in the place of ContactsCard of v3
+ * - Support both contact_info formats returned by design.plone.ctgeneric
  */
 
 import React from 'react';
@@ -19,30 +20,26 @@ const messages = defineMessages({
 const PersonaContatti = ({ content }) => {
   const intl = useIntl();
 
-  //Validazione per evitare errori in caso di contatti non validi o vuoti
-  const validContactGroups =
-    content.contact_info && Array.isArray(content.contact_info)
-      ? content.contact_info.filter(
-          (contact_array) =>
-            Array.isArray(contact_array) &&
-            contact_array.some(
-              (contact) =>
-                Array.isArray(contact.value_punto_contatto) &&
-                contact.value_punto_contatto.length > 0,
-            ),
+  // design.plone.ctgeneric returns a list of lists up to 1.0.7 and a flat list
+  // since 1.0.8: flatten to support both, then skip missing or empty contacts.
+  const contacts = Array.isArray(content?.contact_info)
+    ? content.contact_info
+        .flat()
+        .filter(
+          (contact) =>
+            Array.isArray(contact?.value_punto_contatto) &&
+            contact.value_punto_contatto.length > 0,
         )
-      : [];
+    : [];
 
-  return validContactGroups.length > 0 ? (
+  return contacts.length > 0 ? (
     <RichTextSection
       title={intl.formatMessage(messages.contacts)}
       tag_id="contacts"
     >
-      {validContactGroups.map((contact_array) =>
-        contact_array.map((contact) => (
-          <ContactsCardPerson contact={contact} key={contact['@id']} />
-        )),
-      )}
+      {contacts.map((contact, index) => (
+        <ContactsCardPerson contact={contact} key={contact['@id'] ?? index} />
+      ))}
     </RichTextSection>
   ) : null;
 };
