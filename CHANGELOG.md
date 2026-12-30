@@ -1,5 +1,29 @@
 
 
+## [0.4.4](https://github.com/RedTurtle/volto-io-comune-v2/compare/v0.4.3...v0.4.4) (2026-09-02)
+
+
+### Bug Fixes
+
+* correct heading level hierarchy in VenueContacts ([a6cf527](https://github.com/RedTurtle/volto-io-comune-v2/commit/a6cf527d8efc902492bf263b8485b588268fad4f))
+* use h4 for struttura responsabile card title ([d15f091](https://github.com/RedTurtle/volto-io-comune-v2/commit/d15f0911e10aab1d78e7a53d082ca6fb5bb63d02))
+
+## [0.4.3](https://github.com/RedTurtle/volto-io-comune-v2/compare/v0.4.2...v0.4.3) (2026-09-01)
+
+
+### Bug Fixes
+
+* check plaintext directly to avoid empty struttura responsabile heading (bug[#77820](https://github.com/RedTurtle/volto-io-comune-v2/issues/77820)) ([3ff8b04](https://github.com/RedTurtle/volto-io-comune-v2/commit/3ff8b045f5c4cac9adc5b0f33ffa91ef37bae8ee))
+* drop redundant hasVisibleRichText, use richTextHasContent ([f5adf9e](https://github.com/RedTurtle/volto-io-comune-v2/commit/f5adf9eb28624cbd587a090c22806530a5403ed0))
+* pass data prop to RichText instead of content (bug[#77820](https://github.com/RedTurtle/volto-io-comune-v2/issues/77820)) ([e2807c8](https://github.com/RedTurtle/volto-io-comune-v2/commit/e2807c87efec399dc260122b479ed1842a36bc2b))
+
+## [0.4.2](https://github.com/RedTurtle/volto-io-comune-v2/compare/v0.4.1...v0.4.2) (2026-08-31)
+
+
+### Bug Fixes
+
+* remove heading semantics from decorative contact icon (bug[#77795](https://github.com/RedTurtle/volto-io-comune-v2/issues/77795)) ([a120086](https://github.com/RedTurtle/volto-io-comune-v2/commit/a1200862d2d3a5b032d7de32c3882d44f255267d))
+
 ## [0.4.1](https://github.com/RedTurtle/volto-io-comune-v2/compare/v0.4.0...v0.4.1) (2025-06-06)
 
 
