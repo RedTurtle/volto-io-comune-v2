@@ -3,7 +3,6 @@ import PropTypes from 'prop-types';
 
 import { defineMessages, useIntl } from 'react-intl';
 
-import { Icon } from 'design-comuni-plone-theme/components/ItaliaTheme';
 import {
   richTextHasContent,
   RichTextSection,
@@ -25,9 +24,9 @@ const EventoContatti = ({ content }) => {
   const intl = useIntl();
 
   return richTextHasContent(content?.organizzato_da_esterno) ||
-    content?.organizzato_da_interno.length > 0 ||
+    content?.organizzato_da_interno?.length > 0 ||
     content?.supportato_da?.length > 0 ||
-    content.web?.length > 0 ||
+    content?.web?.length > 0 ||
     content?.telefono ||
     content?.email ||
     content?.fax ? (

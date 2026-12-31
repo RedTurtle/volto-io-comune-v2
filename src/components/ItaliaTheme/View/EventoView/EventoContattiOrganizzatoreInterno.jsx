@@ -25,7 +25,6 @@ const EventoContattiOrganizzatoreInterno = ({ content }) => {
           margin_bottom={index < content?.organizzato_da_interno?.length - 1}
           key={item['@id']}
           office={item}
-          extended={true}
           icon={'it-telephone'}
         >
           {richTextHasContent(content?.contatto_reperibilita) && (

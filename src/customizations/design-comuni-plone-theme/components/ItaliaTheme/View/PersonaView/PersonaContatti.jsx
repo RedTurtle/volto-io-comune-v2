@@ -1,7 +1,13 @@
-/**Customizations:
- * - Validazione per evitare errori in caso di contatti non validi o vuoti
- * - Added ContactsCardPerson in the place of ContactsCard of v3
- * - Support both contact_info formats returned by design.plone.ctgeneric
+/*
+ * CUSTOMIZATION
+ * Originale: https://github.com/RedTurtle/design-comuni-plone-theme/blob/b4c657c7a1caecd97429567651218398c4863a57/src/components/ItaliaTheme/View/PersonaView/PersonaContatti.jsx
+ * Allineato a: design-comuni-plone-theme 13.x (invariato rispetto a 12.15.0 nel punto customizzato)
+ *
+ * Modifiche introdotte:
+ * - validazione per evitare errori in caso di contatti non validi o vuoti
+ * - usa ContactsCardPerson al posto di ContactsCard (v3)
+ * - supporta entrambi i formati di contact_info restituiti da design.plone.ctgeneric
+ *   (lista di liste fino alla 1.0.7, lista semplice dalla 1.0.8)
  */
 
 import React from 'react';

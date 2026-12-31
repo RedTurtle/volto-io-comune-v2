@@ -1,5 +1,3 @@
-import '@plone/volto/config';
-
 import {
   ContentImage,
   EventoCosE,
