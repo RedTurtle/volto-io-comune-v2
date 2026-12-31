@@ -22,12 +22,7 @@ const EventoContattiSupportatoDa = ({ content }) => {
           {intl.formatMessage(messages.supported_by)}
         </h3>
         {content?.supportato_da?.map((item) => (
-          <OfficeCard
-            key={item['@id']}
-            office={item}
-            extended={true}
-            icon={'it-pa'}
-          />
+          <OfficeCard key={item['@id']} office={item} icon={'it-pa'} />
         ))}
       </>
     )

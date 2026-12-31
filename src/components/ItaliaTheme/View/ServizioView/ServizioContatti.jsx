@@ -35,14 +35,14 @@ const ServizioContatti = ({ content }) => {
         {content?.ufficio_responsabile?.length > 0 && (
           <>
             {content.ufficio_responsabile.map((item, i) => (
-              <OfficeCard key={item['@id']} office={item} load_data={false} />
+              <OfficeCard key={item['@id']} office={item} />
             ))}
           </>
         )}
         {content?.area?.length > 0 && (
           <>
             {content.area.map((item, i) => (
-              <OfficeCard key={item['@id']} office={item} load_data={false} />
+              <OfficeCard key={item['@id']} office={item} />
             ))}
           </>
         )}
