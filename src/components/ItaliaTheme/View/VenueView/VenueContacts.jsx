@@ -174,7 +174,9 @@ const VenueContacts = ({ content }) => {
                         </h4>
                       </CardTitle>
                     )}
-                    <CardText>
+                    {/* CardText renders a <p> by default: the <div>s below would be
+                        invalid inside it and would break hydration. */}
+                    <CardText tag="div">
                       {content?.riferimento_telefonico_struttura && (
                         <div>
                           <span className="font-weight-semibold">
