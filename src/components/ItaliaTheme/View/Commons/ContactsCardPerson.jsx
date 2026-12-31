@@ -1,3 +1,4 @@
+import React from 'react';
 import { Card, CardBody, CardText, CardTitle, Icon } from 'design-react-kit';
 import { UniversalLink } from '@plone/volto/components';
 import { renderPDCItemValue } from 'design-comuni-plone-theme/helpers';
@@ -35,13 +36,13 @@ const ContactsCard = ({ contact = {}, show_title = false, ...rest }) => {
               {Array.isArray(pdc.pdc_value) &&
                 pdc?.pdc_value?.length > 0 &&
                 pdc.pdc_value.map((value, index) => (
-                  <>
+                  <React.Fragment key={index}>
                     {renderPDCItemValue(
                       { pdc_type: pdc.pdc_type, pdc_value: value },
                       intl,
                     )}
                     {index < pdc.pdc_value.length - 1 && ', '}
-                  </>
+                  </React.Fragment>
                 ))}
               {!Array.isArray(pdc.pdc_value) &&
                 pdc?.pdc_value &&
